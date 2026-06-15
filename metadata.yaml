@@ -2,5 +2,5 @@ name: astrbot_plugin_hctrl
 desc: ESP32 硬件控制插件，支持 HTTP/串口双模式、GPIO/PWM/ADC/传感器、LLM Tool 自动调用、自然语言控制。
 author: zacza
 version: "2.0.0"
-repo: https://github.com/zacza/astrbot_plugin_hctrl
+repo: https://github.com/EterUltimate/astrbot_plugin_hctrl
 short_desc: ESP32 硬件控制插件，串口/HTTP双模 + LLM Tool + 自然语言
