@@ -1,0 +1,41 @@
+{
+  "connection_mode": {
+    "type": "string",
+    "description": "通信模式: http 或 serial",
+    "hint": "http 通过网络，serial 通过串口",
+    "default": "serial",
+    "enum": ["http", "serial"]
+  },
+  "esp32_base_url": {
+    "type": "string",
+    "description": "ESP32 HTTP API 地址 (仅 HTTP 模式)",
+    "hint": "例如 http://192.168.123.152",
+    "default": "http://192.168.123.152"
+  },
+  "serial_port": {
+    "type": "string",
+    "description": "串口号 (仅 串口模式)",
+    "hint": "例如 COM7 (Windows) 或 /dev/ttyUSB0 (Linux)",
+    "default": "COM7"
+  },
+  "serial_baudrate": {
+    "type": "int",
+    "description": "串口波特率 (仅 串口模式)",
+    "default": 115200,
+    "slider": {
+      "min": 9600,
+      "max": 460800,
+      "step": 9600
+    }
+  },
+  "timeout": {
+    "type": "int",
+    "description": "通信超时时间(秒)",
+    "default": 5,
+    "slider": {
+      "min": 1,
+      "max": 30,
+      "step": 1
+    }
+  }
+}
