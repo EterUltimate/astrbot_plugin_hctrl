@@ -722,9 +722,46 @@ class HCtrlPlugin(Star):
             "  hctrl_batch [{\"pin\":2,\"value\":1},{\"pin\":4,\"value\":0}]"
         )
 
-    # ------------------------------------------------------------------
-    # 自然语言命令匹配
-    # ------------------------------------------------------------------
+    @filter.command("hchelp")
+    async def hchelp(self, event: AstrMessageEvent):
+        """ESP32 快速状态 + 全部命令速查"""
+        msg = ""
+
+        # 拉状态
+        try:
+            data = await self._request("status")
+            tag = "串口" if self.mode == "serial" else "HTTP"
+            ip = data.get("ip", "?")
+            rssi = data.get("wifi_rssi", "?")
+            mem = data.get("free_heap", "?")
+            uptime = data.get("uptime", "?")
+            msg += (
+                f"📟 HCtrl  ({tag})\n"
+                f"━━━━━━━━━━━━━━\n"
+                f"• IP: {ip}  • 信号: {rssi}dBm\n"
+                f"• 内存: {mem}B  • 运行: {uptime}ms\n\n"
+            )
+        except:
+            msg += "📟 HCtrl  (ESP32 未连接)\n━━━━━━━━━━━━━━\n\n"
+
+        msg += (
+            "命令速查:\n"
+            "  hctrl_status         设备状态\n"
+            "  hctrl_reboot         重启ESP32\n"
+            "  hctrl_pin <n> <0|1>  GPIO 输出\n"
+            "  hctrl_read <n>       GPIO 输入\n"
+            "  hctrl_pwm <n> <d> [f] PWM (duty 0-255)\n"
+            "  hctrl_stop <n>       停止引脚\n"
+            "  hctrl_adc <n>        ADC 读电压\n"
+            "  hctrl_sensor         温度传感器\n"
+            "  hctrl_stop 18        关蜂鸣器\n"
+            "  hctrl_mode [http|serial] 切模式\n"
+            "  hctrl_batch <json>   批量控制\n\n"
+            "也可以通过自然语言控制:\n"
+            "  └ 例如: 点亮LED / 关蜂鸣器 / 温度 / 重启\n"
+        )
+
+        yield event.plain_result(msg)
 
     # (关键词列表, 命令模板, 描述, 示例)
     CMD_MATCH = [
